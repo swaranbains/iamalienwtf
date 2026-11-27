@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#100e21">
+<title>im an alien omg wtf</title>
+<meta name="description" content="One alien. One very bad landing. A midnight New York adventure about making unexpected friends and getting the hell off Earth.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C3 3 4 31 17 46l15 15 15-15C60 31 61 3 32 3' fill='%23c1ff82'/%3E%3Cellipse cx='21' cy='29' rx='7' ry='11' transform='rotate(-27 21 29)' fill='%23100e21'/%3E%3Cellipse cx='43' cy='29' rx='7' ry='11' transform='rotate(27 43 29)' fill='%23100e21'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Third-person alien adventure"></canvas>
+<div id="grain" aria-hidden="true"></div><div id="vignette" aria-hidden="true"></div>
+<div id="load"><svg class="loading-head" viewBox="0 0 180 200" role="img" aria-label="A little alien looking around"><path d="M90 12C15 10 8 71 37 125c18 34 39 60 53 62 14-2 35-28 53-62C172 71 165 10 90 12Z" fill="#c0ff87"/><ellipse cx="58" cy="87" rx="20" ry="31" transform="rotate(-19 58 87)" fill="#080b10"/><ellipse cx="122" cy="87" rx="20" ry="31" transform="rotate(19 122 87)" fill="#080b10"/><ellipse cx="65" cy="76" rx="6" ry="9" fill="#f1ffe7"/><ellipse cx="115" cy="76" rx="6" ry="9" fill="#f1ffe7"/><path d="M77 139Q90 151 103 139" stroke="#48764b" stroke-width="4" fill="none" stroke-linecap="round"/></svg><p>INCOMING TRANSMISSION</p><small>NEW YORK CITY · EARTH · 1999</small></div>
+<section id="menu" class="hidden">
+ <header><a class="wordmark" href="#" aria-label="im an alien omg wtf home"><span class="disc">✳</span><span>VERY FAR<br>FROM HOME</span></a><div class="edition"><i></i> A PLAYABLE MIDNIGHT MOVIE</div></header>
+ <div class="titleblock"><div class="eyebrow"><span>NEW YORK · 1999</span> LITTLE GUY. BIG PROBLEM.</div><h1 aria-label="im an alien omg wtf"><span class="title-pre">I’M AN</span><em>ALIEN</em><span class="title-post">OMG WTF</span></h1><p>You crash-landed. The cops noticed.<br>Good thing the weirdest people in town are on your side.</p><div class="menuactions"><button id="start" class="primary">START RUNNING <span>▸</span></button><button id="continue" class="secondary hidden">CONTINUE</button><button id="guide" class="textbtn">HOW TO SURVIVE <span>?</span></button></div><div class="menumeta"><span><i></i> SINGLE PLAYER</span><span>≈ 10–15 MINUTES</span><span>NO PLANET B</span></div></div>
+ <div class="covercaption"><span class="smallline"></span><span>SUBJECT 04 / “BRO”<br><strong>EXTREMELY FAR FROM OKAY.</strong></span></div>
+ <footer><div class="controlstrip"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>◉</kbd> LOOK</span><span><kbd>E</kbd> INTERACT</span><span><kbd>SHIFT</kbd> RUN</span></div><button class="soundbtn" id="menusound">♫ SOUND ON</button><span class="madeby">AN INTERPLANETARY BAD IDEA.</span></footer>
+</section>
+<div id="hud" class="hidden">
+ <div class="hudtop"><div class="brandhud"><span class="alienmini">◒</span><div>SUBJECT 04<small>ALIEN. FUGITIVE. DUDE.</small></div></div><div id="mission"><small id="chapter">CHAPTER 01 / THE WORST PARKING JOB</small><strong id="objective">Find the dog by the wreck.</strong><span id="subobjective"></span></div><div class="righttop"><div class="wanted"><small id="wantedLabel">KEEP YOUR HEAD DOWN</small><div id="wantedBars"><i></i><i></i><i></i><i></i><i></i></div></div><button id="pause" aria-label="Pause game">Ⅱ</button></div></div>
+ <div id="toast" class="hidden"></div><div id="alert" class="hidden"></div>
+ <div class="leftbottom"><div id="companions"></div><div class="stats"><span>ENERGY</span><div class="bar"><i id="stamina"></i></div><span id="pulselabel">PULSE READY</span></div><div class="quickkeys"><span><kbd>SHIFT</kbd> RUN</span><span><kbd>SPACE</kbd> ALIEN PULSE</span><span><kbd>C</kbd> CROUCH</span><span><kbd>J</kbd> JOURNAL</span></div></div>
+ <div id="prompt" class="hidden"><kbd>E</kbd><div><small id="promptType">A FRIEND, PROBABLY</small><strong id="promptText">Talk to Macho</strong></div></div>
+ <div class="mapbox"><div><span id="district">CRASH SITE</span><small id="clock">00:00</small></div><canvas id="minimap" width="220" height="180"></canvas><p><i></i> YOU <b>◆</b> NEXT STOP <span> · N ↑</span></p></div>
+ <div id="lookhint">WASD MOVE · MOUSE LOOK · SHIFT RUN · E INTERACT · ESC PAUSE</div>
+</div>
+<div id="dialogue" class="hidden"><div class="portrait"><canvas id="portrait" width="160" height="160"></canvas></div><div class="dialoguecontent"><div><span id="speaker"></span><small id="speakersub"></small></div><p id="speech"></p><button id="nextline">KEEP TALKING <kbd>E</kbd></button></div></div>
+<div id="intro" class="hidden"><div class="letterbox top"></div><div class="letterbox bottom"></div><div id="intro-fade"></div><div class="intro-location">NEW YORK CITY / 1999</div><div class="intro-caption"><small id="introTag"></small><h2 id="introName"></h2><p id="introLine"></p></div><button id="skipIntro">SKIP INTRO <kbd>ENTER</kbd></button></div>
+<div id="cinema" class="hidden"><small id="cinemaNumber"></small><h2 id="cinemaTitle"></h2><p id="cinemaText"></p><button id="cinemaContinue" class="primary">LET'S DO THIS <span>▸</span></button></div>
+<div id="modal" class="hidden"><div class="modalpanel"><button id="closemodal" class="close" aria-label="Close">×</button><small id="modaleyebrow">DON'T PANIC. PROBABLY.</small><h2 id="modaltitle">HOW TO SURVIVE</h2><div id="modalbody"></div><div id="modalactions"></div></div></div>
+<div id="end" class="hidden"><small>TRANSMISSION RECEIVED / EARTH, 1999</small><h2>WE'RE ALL<br><em>ALIENS</em> HERE.</h2><p id="endstory"></p><div id="endstats"></div><button id="again" class="primary">ONE MORE BAD LANDING <span>▸</span></button><p class="credits">BRO · GOKCEN · SWARAN · MACHO · DOBERMAN MAN<br>THANK YOU FOR GETTING WEIRD WITH US.</p></div>
+<div id="mobile"><div id="stick"><i></i></div><div class="mobilebuttons"><button id="mobilepulse">PULSE</button><button id="mobileE">E</button><button id="mobilesprint">RUN</button></div></div>
+<script type="module" src="game.js"></script>
+</body></html>

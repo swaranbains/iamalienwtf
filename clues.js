@@ -1,0 +1,3 @@
+const important=/The moon owes me ten bucks\.?|MOON(?:\s+is)?\s+88\.4|EYE(?:\s+is)?\s+104\.2|STAR(?:\s+is)?\s+13\.7|\b(?:88\.4|104\.2|13\.7)(?:\s*MHz)?\b|\b(?:MOON|EYE|STAR|SPACE|SHIFT|CROUCH)\b|\bnorth entrance\b|\beast side\b|\bturn left\b|\btwenty-eight seconds\b/gi;
+export function clueTextHTML(text){const escaped=String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return escaped.replace(important,m=>m==='space'?m:'<mark class="clue">'+m+'</mark>')}
+export function clueHTML(html){return String(html).split(/(<[^>]+>)/g).map(part=>part.startsWith('<')?part:part.replace(important,m=>m==='space'?m:'<mark class="clue">'+m+'</mark>')).join('')}
